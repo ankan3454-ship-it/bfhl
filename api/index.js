@@ -1,26 +1,24 @@
-const express = require("express");
-const bodyParser = require("body-parser");
+// api/bfhl.js
 
-const app = express();
-app.use(bodyParser.json());
-
-// Dummy user info (replace with your details)
+// Dummy user info
 const USER_NAME = "ankan_das";
 const DOB = "18112004";  // ddmmyyyy
 const EMAIL = "ankan200418@gmail.com";
 const ROLL_NUMBER = "22BCE3444";
 
-// Helper function for alternating caps in reverse order
+// Helper: alternating caps in reverse order
 function alternateCapsReverse(str) {
   let chars = str.split("").reverse();
   return chars
-    .map((ch, idx) =>
-      idx % 2 === 0 ? ch.toUpperCase() : ch.toLowerCase()
-    )
+    .map((ch, idx) => (idx % 2 === 0 ? ch.toUpperCase() : ch.toLowerCase()))
     .join("");
 }
 
-app.post("/bfhl", (req, res) => {
+export default function handler(req, res) {
+  if (req.method !== "POST") {
+    return res.status(405).json({ is_success: false, message: "Method Not Allowed" });
+  }
+
   try {
     const inputData = req.body.data;
 
@@ -40,7 +38,6 @@ app.post("/bfhl", (req, res) => {
 
     inputData.forEach((item) => {
       if (/^-?\d+$/.test(item)) {
-        // numeric string
         let num = parseInt(item);
         if (num % 2 === 0) {
           evenNumbers.push(item);
@@ -56,7 +53,7 @@ app.post("/bfhl", (req, res) => {
       }
     });
 
-    const response = {
+    res.status(200).json({
       is_success: true,
       user_id: `${USER_NAME}_${DOB}`,
       email: EMAIL,
@@ -67,15 +64,8 @@ app.post("/bfhl", (req, res) => {
       special_characters: specialChars,
       sum: sum.toString(),
       concat_string: alternateCapsReverse(allLetters),
-    };
-
-    res.status(200).json(response);
+    });
   } catch (error) {
     res.status(500).json({ is_success: false, error: error.message });
   }
-});
-
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-});
+}

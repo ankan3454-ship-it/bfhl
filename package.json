@@ -1,15 +1,12 @@
 {
   "name": "bfhl-api",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "BFHL API for assignment",
+  "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "vercel dev"
   },
   "author": "ankan",
   "license": "ISC",
-  "dependencies": {
-    "body-parser": "^2.2.0",
-    "express": "^5.1.0"
-  }
+  "dependencies": {}
 }
